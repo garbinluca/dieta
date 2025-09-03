@@ -1,10 +1,13 @@
-import { use } from "react";
+'use client';
+
+import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Recipe } from '@/types/recipe';
 import recipes from '@/data/recipes.json';
 
-export default function RecipeDetail({ params }: {params: Promise<{ id: number }>}) {
-	const { id } = use(params);
+export default function RecipeDetail() {
+  const params = useParams();
+  const id = parseInt(params.id as string);
   const recipeList: Recipe[] = recipes;
   const recipe = recipeList.find(r => r.id === id);
 
@@ -21,7 +24,6 @@ export default function RecipeDetail({ params }: {params: Promise<{ id: number }
     );
   }
 
-	/*
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4">
@@ -76,5 +78,4 @@ export default function RecipeDetail({ params }: {params: Promise<{ id: number }
       </div>
     </div>
   );
-	 */
 }
