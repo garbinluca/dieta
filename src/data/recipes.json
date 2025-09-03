@@ -1,36 +1,51 @@
-[{
-  "id": 1,
-  "name": "Zuppa marocchina di ceci e lenticchie",
-  "ingredients": [
-    "Cipolla rossa",
-    "Yogurt greco",
-    "Lenticchie",
-    "Brodo vegetale",
-    "Naan",
-    "Ceci",
-    "Paprika affumicata",
-    "Pomodoro",
-    "Passata di pomodorino cigliegino"
-  ],
-  "time": "00:25",
-  "type": "vegetarian",
-  "description": "<p>Una <strong>deliziosa zuppa</strong> ricca di sapori marocchini che combina perfettamente ceci e lenticchie per un pasto completo e nutriente.</p><p>Questa ricetta è perfetta per:</p><ul><li>Cene invernali riscaldanti</li><li>Pranzi vegani nutrienti</li><li>Pasti preparati in anticipo</li></ul><p><strong>Preparazione:</strong></p><ol><li>Soffriggere la cipolla rossa fino a doratura</li><li>Aggiungere le spezie e cuocere per 1 minuto</li><li>Unire ceci, lenticchie e brodo</li><li>Cuocere per 20 minuti</li><li>Servire con yogurt greco e naan</li></ol>"
-}, {
-  "id": 2,
-  "name": "Curry giallo vegetariano con tofu",
-  "ingredients": [
-    "Aglio",
-    "Cippollotto",
-    "Riso basmati",
-    "Zenzero",
-    "Funghi",
-    "Fagioli neri",
-    "Tofu",
-    "Pasta di curry giallo",
-    "Brodo vegetale",
-    "Pasta asiatica"
-  ],
-  "time": "00:30",
-  "type": "vegetarian",
-  "description": "<p>Un <strong>curry cremoso e speziato</strong> che porta i sapori dell'Asia direttamente nella tua cucina. Il tofu e i fagioli neri rendono questo piatto ricco di proteine vegetali.</p><p>Caratteristiche del piatto:</p><ul><li>Ricco di proteine vegetali</li><li>Spezie bilanciate e aromatiche</li><li>Perfetto con riso basmati</li><li>Adatto a vegani e vegetariani</li></ul><p><strong>Procedimento:</strong></p><ol><li>Preparare il riso basmati secondo le istruzioni</li><li>In una padella, soffriggere aglio, cipollotto e zenzero</li><li>Aggiungere la pasta di curry e mescolare</li><li>Unire tofu a cubetti e funghi</li><li>Versare il brodo e far sobbollire</li><li>Aggiungere i fagioli neri negli ultimi 5 minuti</li></ol><p><em>Servire caldo accompagnato da riso basmati.</em></p>"
-}]
+[
+  {
+    "id": 1,
+    "name": "Zuppa marocchina di ceci e lenticchie",
+    "ingredients": [
+      "Cipolla rossa",
+      "Yogurt greco",
+      "Lenticchie",
+      "Brodo vegetale",
+      "Naan",
+      "Ceci",
+      "Paprika affumicata",
+      "Pomodoro",
+      "Passata di pomodorino cigliegino"
+    ],
+    "time": "00:25",
+    "type": "vegetarian",
+    "description": "<p>Una <strong>deliziosa zuppa</strong> ricca di sapori marocchini che combina perfettamente ceci e lenticchie per un pasto completo e nutriente.</p><p>Questa ricetta è perfetta per:</p><ul><li>Cene invernali riscaldanti</li><li>Pranzi vegani nutrienti</li><li>Pasti preparati in anticipo</li></ul><p><strong>Preparazione:</strong></p><ol><li>Soffriggere la cipolla rossa fino a doratura</li><li>Aggiungere le spezie e cuocere per 1 minuto</li><li>Unire ceci, lenticchie e brodo</li><li>Cuocere per 20 minuti</li><li>Servire con yogurt greco e naan</li></ol>"
+  },
+  {
+    "id": 2,
+    "name": "Curry giallo vegetariano con tofu",
+    "ingredients": [
+      "Aglio",
+      "Cippollotto",
+      "Riso basmati",
+      "Zenzero",
+      "Funghi",
+      "Fagioli neri",
+      "Tofu",
+      "Pasta di curry giallo",
+      "Brodo vegetale",
+      "Pasta asiatica"
+    ],
+    "time": "00:30",
+    "type": "vegetarian",
+    "description": "<p>Un <strong>curry cremoso e speziato</strong> che porta i sapori dell'Asia direttamente nella tua cucina. Il tofu e i fagioli neri rendono questo piatto ricco di proteine vegetali.</p><p>Caratteristiche del piatto:</p><ul><li>Ricco di proteine vegetali</li><li>Spezie bilanciate e aromatiche</li><li>Perfetto con riso basmati</li><li>Adatto a vegani e vegetariani</li></ul><p><strong>Procedimento:</strong></p><ol><li>Preparare il riso basmati secondo le istruzioni</li><li>In una padella, soffriggere aglio, cipollotto e zenzero</li><li>Aggiungere la pasta di curry e mescolare</li><li>Unire tofu a cubetti e funghi</li><li>Versare il brodo e far sobbollire</li><li>Aggiungere i fagioli neri negli ultimi 5 minuti</li></ol><p><em>Servire caldo accompagnato da riso basmati.</em></p>"
+  },
+  {
+    "id": 3,
+    "name": "Polpette di ceci",
+    "type": "vegetariano",
+    "time": "00:200",
+    "description": "Frullare i ceci (150gr a testa)",
+    "ingredients": [
+      "ceci",
+      "latte",
+      "pane"
+    ]
+  }
+]
