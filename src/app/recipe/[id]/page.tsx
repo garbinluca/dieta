@@ -1,16 +1,12 @@
+import { use } from "react";
 import Link from 'next/link';
 import { Recipe } from '@/types/recipe';
 import recipes from '@/data/recipes.json';
 
-interface RecipeDetailProps {
-  params: {
-    id: string;
-  };
-}
-
-export default function RecipeDetail({ params }: RecipeDetailProps) {
+export default function RecipeDetail({ params }: {params: Promise<{ id: number }>}) {
+	const { id } = use(params);
   const recipeList: Recipe[] = recipes;
-  const recipe = recipeList.find(r => r.id === parseInt(params.id));
+  const recipe = recipeList.find(r => r.id === id);
 
   if (!recipe) {
     return (
@@ -25,18 +21,19 @@ export default function RecipeDetail({ params }: RecipeDetailProps) {
     );
   }
 
+	/*
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4">
         <Link href="/" className="text-blue-600 hover:underline mb-6 inline-block">
           ← Back to recipes
         </Link>
-        
+
         <div className="bg-white rounded-lg shadow-md p-8">
           <div className="mb-6">
             <div className="flex justify-between items-start mb-4">
               <h1 className="text-3xl font-bold text-gray-900">{recipe.name}</h1>
-              <Link 
+              <Link
                 href={`/add-recipe?id=${recipe.id}`}
                 className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-medium"
               >
@@ -70,7 +67,7 @@ export default function RecipeDetail({ params }: RecipeDetailProps) {
 
           <div>
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">Description</h2>
-            <div 
+            <div
               className="prose prose-gray max-w-none text-gray-700 [&_ul]:list-disc [&_ul]:ml-6 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:ml-6 [&_ol]:mb-4 [&_li]:mb-1 [&_p]:mb-4 [&_strong]:font-bold"
               dangerouslySetInnerHTML={{ __html: recipe.description }}
             />
@@ -79,4 +76,5 @@ export default function RecipeDetail({ params }: RecipeDetailProps) {
       </div>
     </div>
   );
+	 */
 }
