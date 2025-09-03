@@ -1,0 +1,32 @@
+[{
+  "name": "Zuppa marocchina di ceci e lenticchie",
+  "ingredients": [
+    "Cipolla rossa",
+    "Yogurt greco",
+    "Lenticchie",
+    "Brodo vegetale",
+    "Naan",
+    "Ceci",
+    "Paprika affumicata",
+    "Pomodoro",
+    "Passata di pomodorino cigliegino"
+  ],
+  "time": "00:25",
+  "type": "vegetarian"
+}, {
+  "name": "Curry giallo vegetariano con tofu",
+  "ingredients": [
+    "Aglio",
+    "Cippollotto",
+    "Riso basmati",
+    "Zenzero",
+    "Funghi",
+    "Fagioli neri",
+    "Tofu",
+    "Pasta di curry giallo",
+    "Brodo vegetale",
+    "Pasta asiatica"
+  ],
+  "time": "00:30",
+  "type": "vegetarian"
+}]
