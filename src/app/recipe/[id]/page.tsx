@@ -1,24 +1,53 @@
 'use client';
 
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { Recipe } from '@/types/recipe';
 import recipes from '@/data/recipes.json';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function RecipeDetail() {
   const params = useParams();
+  const router = useRouter();
+  const { user, loading } = useAuth();
   const id = parseInt(params.id as string);
   const recipeList: Recipe[] = recipes;
   const recipe = recipeList.find(r => r.id === id);
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [loading, user, router]);
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="max-w-4xl mx-auto px-4">
+          <div className="flex justify-center items-center h-64">
+            <div className="text-gray-500 text-lg">Caricamento...</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Don't render anything if not authenticated (will redirect)
+  if (!user) {
+    return null;
+  }
 
   if (!recipe) {
     return (
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="max-w-4xl mx-auto px-4">
           <Link href="/" className="text-blue-600 hover:underline mb-4 inline-block">
-            ← Back to recipes
+            ← Torna alle ricette
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900">Recipe not found</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Ricetta non trovata</h1>
         </div>
       </div>
     );
@@ -28,7 +57,7 @@ export default function RecipeDetail() {
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4">
         <Link href="/" className="text-blue-600 hover:underline mb-6 inline-block">
-          ← Back to recipes
+          ← Torna alle ricette
         </Link>
 
         <div className="bg-white rounded-lg shadow-md p-8">

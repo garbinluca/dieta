@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { Recipe } from '@/types/recipe';
 import recipes from '@/data/recipes.json';
 import WysiwygEditor from '@/components/WysiwygEditor';
+import { useAuth } from '@/contexts/AuthContext';
 
 // Separate component that uses useSearchParams
 function AddRecipeForm() {
@@ -229,11 +230,39 @@ function LoadingForm() {
 
 // Main page component
 export default function AddRecipe() {
+	const { user, loading } = useAuth();
+	const router = useRouter();
+
+	// Redirect to login if not authenticated
+	useEffect(() => {
+		if (!loading && !user) {
+			router.push('/login');
+		}
+	}, [loading, user, router]);
+
+	// Show loading state
+	if (loading) {
+		return (
+			<div className="min-h-screen bg-gray-50 py-8">
+				<div className="max-w-4xl mx-auto px-4">
+					<div className="flex justify-center items-center h-64">
+						<div className="text-gray-500 text-lg">Caricamento...</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
+
+	// Don't render anything if not authenticated (will redirect)
+	if (!user) {
+		return null;
+	}
+
 	return (
 		<div className="min-h-screen bg-gray-50 py-8">
 			<div className="max-w-4xl mx-auto px-4">
 				<Link href="/" className="text-blue-600 hover:underline mb-6 inline-block">
-					← Back to recipes
+					← Torna alle ricette
 				</Link>
 
 				<Suspense fallback={<LoadingForm />}>
